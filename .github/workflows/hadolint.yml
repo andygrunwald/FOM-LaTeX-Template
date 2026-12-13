@@ -17,6 +17,6 @@ jobs:
     steps:
     - uses: actions/checkout@v6
 
-    - uses: hadolint/hadolint-action@v3.3.0
+    - uses: hadolint/hadolint-action@06be81baf89a55ffd0e24b8f04a4185738dd3387 # v3.5.0
       with:
         dockerfile: Dockerfile
