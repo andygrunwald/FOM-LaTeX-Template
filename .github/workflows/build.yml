@@ -14,14 +14,14 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Compile LaTeX document (German)
-        uses: xu-cheng/texlive-action@v3
+        uses: xu-cheng/texlive-action@22c04326a5d855880f9d39bb955138bf11c6df80 # v3
         with:
           texlive_version: 2024
           run: |
             ./compile.sh
 
       - name: Compile LaTeX document (English)
-        uses: xu-cheng/texlive-action@v3
+        uses: xu-cheng/texlive-action@22c04326a5d855880f9d39bb955138bf11c6df80 # v3
         with:
           texlive_version: 2024
           run: |
@@ -29,7 +29,7 @@ jobs:
 
       - name: Upload german PDF as Artifact
         if: github.ref != 'refs/heads/master' &&  github.event_name == 'push'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: thesis_main.pdf
           path:
@@ -37,7 +37,7 @@ jobs:
 
       - name: Upload english PDF as Artifact
         if: github.ref != 'refs/heads/master' &&  github.event_name == 'push'
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: thesis_englisch.pdf
           path:
