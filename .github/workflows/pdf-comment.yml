@@ -1,0 +1,52 @@
+name: PDF comment
+
+# Pull requests from forks only get a read-only token. This workflow runs in the context of
+# the default branch and may comment, but it never checks out or runs code of the pull request.
+on:
+  workflow_run:
+    workflows: [Build]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  comment:
+    name: Comment PDF links
+    if: github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+      pull-requests: write
+
+    steps:
+      - name: Create or update the comment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          HEAD: ${{ github.event.workflow_run.head_repository.owner.login }}:${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # Skips closed pull requests and builds of outdated commits
+          pr=$(gh api --method GET "repos/$GH_REPO/pulls" -f state=open -f head="$HEAD" \
+            --jq ".[] | select(.head.sha == \"$HEAD_SHA\") | .number")
+          if [ -z "$pr" ]; then
+            echo "No open pull request for $HEAD_SHA"
+            exit 0
+          fi
+
+          link() {
+            gh api "repos/$GH_REPO/actions/runs/$RUN_ID/artifacts" \
+              --jq ".artifacts[] | select(.name == \"$1\") | \"https://github.com/$GH_REPO/actions/runs/$RUN_ID/artifacts/\(.id)\""
+          }
+
+          {
+            echo "**PDF-Vorschau** für Commit $HEAD_SHA:"
+            echo
+            echo "- [Deutsch]($(link thesis_main.pdf))"
+            echo "- [Englisch]($(link thesis_englisch.pdf))"
+            echo
+            echo "Für den Download musst du bei GitHub angemeldet sein. Die Links sind zeitlich begrenzt gültig."
+          } > comment.md
+
+          gh pr comment "$pr" --edit-last --create-if-none --body-file comment.md
