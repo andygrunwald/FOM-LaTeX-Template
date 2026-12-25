@@ -34,17 +34,15 @@ jobs:
         if: github.event_name == 'pull_request' || (github.ref != 'refs/heads/master' && github.event_name == 'push')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: thesis_main.pdf
-          path:
-            thesis_main.pdf
+          path: thesis_main.pdf
+          archive: false
 
       - name: Upload english PDF as Artifact
         if: github.event_name == 'pull_request' || (github.ref != 'refs/heads/master' && github.event_name == 'push')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: thesis_englisch.pdf
-          path:
-            thesis_englisch.pdf
+          path: thesis_englisch.pdf
+          archive: false
 
       # Publishing a drafted release in the GitHub UI creates the tag and starts this workflow.
       # If there is no release for the tag yet, it is created with generated notes.
