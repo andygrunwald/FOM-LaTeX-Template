@@ -4,7 +4,7 @@
 
 Eine [LaTeX](https://de.wikipedia.org/wiki/LaTeX)-Vorlage für den persönlichen Gebrauch für Haus-, Seminar-, Bachelor und Master-Arbeiten an der [FOM Hochschule für Oekonomie & Management](https://www.fom.de/).
 
-Wie das **Ergebnis** aussieht, könnt ihr euch in der Datei [*thesis_main.pdf*](./thesis_main.pdf) ansehen.
+Wie das **Ergebnis** aussieht, könnt ihr euch in der Datei [*thesis_main.pdf*](https://github.com/andygrunwald/FOM-LaTeX-Template/releases/latest/download/thesis_main.pdf) aus dem [neuesten Release](https://github.com/andygrunwald/FOM-LaTeX-Template/releases/latest) ansehen.
 
 Diese Vorlage hat weder einen Anspruch auf Richtigkeit, noch auf Vollständigkeit.
 Verbesserungen sind jederzeit willkommen (siehe [Ich möchte mithelfen, diese Vorlage zu verbessern](#ich-möchte-mithelfen-diese-vorlage-zu-verbessern)).
@@ -105,7 +105,7 @@ Für die Batch-Datei ist das Kompilieren auf Englisch über folgenden Workaround
 
 Anmerkung: Der beschriebene Workaround funktioniert auch, wenn du Overleaf oder einen anderen TEX-Editor verwendest und die compile.bat nicht benötigst.
 
-Nach dem kompilieren findet sich das Ergebnis in der Datei [`thesis_main.pdf`](./thesis_main.pdf). Die [`thesis_englisch.pdf`](./thesis_englisch.pdf) ist nur dazu da auf Github die Möglichkeit aufzuzeigen.
+Nach dem Kompilieren findet sich das Ergebnis in der Datei `thesis_main.pdf`, bei `./compile.sh en` in der Datei `thesis_englisch.pdf`. Ein [Beispiel für die englische Version](https://github.com/andygrunwald/FOM-LaTeX-Template/releases/latest/download/thesis_englisch.pdf) liegt im neuesten Release.
 
 ## TextCommands
 
@@ -152,14 +152,14 @@ Aktivieren des Zitationssils für den alten FOM Leitfaden wie folgt:
 ### Chicago-Style in Fußnoten ()
 **Achtung, nicht für Arbeiten in der Wirtschaftspsychologie**
 
-Das Standard-Format kann mit `\footcite[Vgl. ][Seite 1]{Balzert.2008}` genutzt werden und gibt Folgendes aus:
+Das Standard-Format kann mit `\footcite[Vgl. ][Seite 1]{Balzert2.2008}` genutzt werden und gibt Folgendes aus:
 
 ```
-Vgl. Balzert et al. (2008), Seite 1.
+Vgl. Balzert, H., Bendisch, R. et al., Wissenschaftliches Arbeiten, 2008, Seite 1.
 ```
 
-Es besteht auch die Möglichkeit, den Vornamen des Autors mit auszugeben.
-Dazu kann der Custom-Befehl `\fullfootcite[Vgl. ][Seite 1]{Balzert.2008}` genutzt werden, der folgendes Resultat liefert:
+Beim Zitationsstil `fom_alt` besteht auch die Möglichkeit, den Vornamen des Autors mit auszugeben.
+Dazu kann der Custom-Befehl `\fullfootcite[Vgl. ][Seite 1]{Balzert2.2008}` genutzt werden, der folgendes Resultat liefert:
 
 ```
 Vgl. Balzert, Helmut et al. (2008), Seite 1.
@@ -167,9 +167,9 @@ Vgl. Balzert, Helmut et al. (2008), Seite 1.
 
 Wird die englische Version genutzt, muss "Vgl." durch "compare" und "S." durch "p." ersetzt werden.
 Beim verwenden von [Textcommands](#textcommands) müssen "Vgl." und "S." nicht manuell geändert werden. Dies wird automatisch erledigt.
-Beispiel für die Verwendung von Textcommands (der Output sieht wie oben aus):
+Beispiel für die Verwendung von Textcommands (der Output sieht wie oben aus, nur mit "S. 1" statt "Seite 1"):
 ```
-\footcite[\vglf][\pagef 1]{Balzert.2008}
+\footcite[\vglf][\pagef 1]{Balzert2.2008}
 ```
 
 ### IEEE-Style im Text
