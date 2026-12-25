@@ -153,6 +153,18 @@
 }
 \DeclareSourcemap{
   \maps[datatype=bibtex]{
+    % Mendeley kennt das Feld 'usera' nicht. Das Stichwort steht dort im Feld
+    % 'Short Title' und wird als 'shorttitle' exportiert.
+    \map{
+      \step[fieldsource=shorttitle, final]
+      \step[fieldset=usera, origfieldval]
+    }
+    % Mendeley exportiert Webseiten als 'misc' statt als 'online'.
+    \map{
+      \pertype{misc}
+      \step[fieldsource=url, final]
+      \step[typesource=misc, typetarget=online]
+    }
     \map{
       \step[notfield=translator, final]
       \step[notfield=editor, final]

@@ -169,7 +169,8 @@ usera = {Mobile Lösungen},
 ```
 
 In der Fußnote steht dann "Vgl. Beckert, A., Beckert, S., Escherich, B., *Mobile Lösungen*, 2012, S. 1."
-Programme wie Zotero oder Mendeley kennen das Feld nicht. Du musst es dort nach dem Export in der bib-Datei ergänzen.
+Fehlt `usera`, verwendet die Vorlage beim Zitationsstil `fom_2018` das Feld `shorttitle`.
+In Mendeley trägst du das Stichwort deshalb einfach bei *Short Title* ein. Einträge vom Typ *Web Page* erscheinen automatisch unter den Internetquellen.
 
 ## Wie entferne ich "[Online]. Available:" beim IEEE-Stil?
 
