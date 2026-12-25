@@ -382,19 +382,19 @@
 %-----------------------------------
 % Abbildungsverzeichnis
 %-----------------------------------
-\listoffigures
+\phantomsection\listoffigures
 \newpage
 %-----------------------------------
 % Tabellenverzeichnis
 %-----------------------------------
-\listoftables
+\phantomsection\listoftables
 \newpage
 %-----------------------------------
 % Abkürzungsverzeichnis
 %-----------------------------------
 % Falls das Abkürzungsverzeichnis nicht im Inhaltsverzeichnis angezeigt werden soll
 % dann folgende Zeile auskommentieren.
-\addcontentsline{toc}{section}{\abbreHeadingName}
+\phantomsection\addcontentsline{toc}{section}{\abbreHeadingName}
 \input{abkuerzungen/acronyms}
 \newpage
 
