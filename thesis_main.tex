@@ -95,6 +95,7 @@
 %-----------------------------------
 % sauber formatierter Quelltext
 %-----------------------------------
+\usepackage{scrhack} % Bindet das Quellcodeverzeichnis in die Verzeichnisse von KOMA-Script ein (Inhaltsverzeichnis, Präfix)
 \usepackage{listings}
 % JavaScript als Sprache definieren:
 \lstdefinelanguage{JavaScript}{
@@ -259,6 +260,8 @@
 \KOMAoption{listof}{entryprefix} % Siehe KOMA-Script Doku v3.28 S.153
 \BeforeStartingTOC[lof]{\renewcommand*\autodot{:}} % Für den Doppelpunkt hinter Präfix im Abbildungsverzeichnis
 \BeforeStartingTOC[lot]{\renewcommand*\autodot{:}} % Für den Doppelpunkt hinter Präfix im Tabellenverzeichnis
+\BeforeStartingTOC[lol]{\renewcommand*\autodot{:}} % Für den Doppelpunkt hinter Präfix im Quellcodeverzeichnis
+\DeclareTOCStyleEntry[entrynumberformat=\lstlistingname~,dynnumwidth]{default}{lstlisting} % Präfix im Quellcodeverzeichnis
 
 %-----------------------------------
 % Abkürzungsverzeichnis
@@ -388,6 +391,13 @@
 % Tabellenverzeichnis
 %-----------------------------------
 \phantomsection\listoftables
+\newpage
+%-----------------------------------
+% Quellcodeverzeichnis
+%-----------------------------------
+% Enthält alle Listings mit einer caption.
+% Falls kein Quellcodeverzeichnis benötigt wird, die folgenden beiden Zeilen auskommentieren.
+\phantomsection\lstlistoflistings
 \newpage
 %-----------------------------------
 % Abkürzungsverzeichnis
