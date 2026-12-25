@@ -4,6 +4,7 @@ on:
   schedule:
   - cron: "5 1 * * *"
   push:
+  pull_request:
   workflow_dispatch:
 
 jobs:
@@ -28,7 +29,7 @@ jobs:
             ./compile.sh en
 
       - name: Upload german PDF as Artifact
-        if: github.ref != 'refs/heads/master' &&  github.event_name == 'push'
+        if: github.event_name == 'pull_request' || (github.ref != 'refs/heads/master' && github.event_name == 'push')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: thesis_main.pdf
@@ -36,7 +37,7 @@ jobs:
             thesis_main.pdf
 
       - name: Upload english PDF as Artifact
-        if: github.ref != 'refs/heads/master' &&  github.event_name == 'push'
+        if: github.event_name == 'pull_request' || (github.ref != 'refs/heads/master' && github.event_name == 'push')
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: thesis_englisch.pdf
