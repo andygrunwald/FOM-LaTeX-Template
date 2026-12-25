@@ -18,6 +18,7 @@ del *.bcf /f /q
 del *.ilg /f /q
 del *.lof /f /q
 del *.log /f /q
+del *.lol /f /q
 del *.lot /f /q
 del *.nlo /f /q
 del *.nls* /f /q
