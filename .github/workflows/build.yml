@@ -10,6 +10,8 @@ on:
 jobs:
   build_latex:
     runs-on: ubuntu-26.04
+    permissions:
+      contents: write # Upload the PDF files to a release
     steps:
       - name: Set up Git repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -44,14 +46,12 @@ jobs:
           path:
             thesis_englisch.pdf
 
-      - name: Upload PDF Files to Release
-        if: github.ref == 'refs/heads/master' && github.event_name == 'push'
-        uses: xresloader/upload-to-github-release@v1
+      # Publishing a drafted release in the GitHub UI creates the tag and starts this workflow.
+      # If there is no release for the tag yet, it is created with generated notes.
+      - name: Upload PDF files to release
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          file: "*.pdf"
-          tags: false
-          overwrite: true
-          draft: true
-          update_latest_release: true
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          gh release upload "$GITHUB_REF_NAME" thesis_main.pdf thesis_englisch.pdf --clobber
