@@ -4,7 +4,7 @@
 
 Eine [LaTeX](https://de.wikipedia.org/wiki/LaTeX)-Vorlage für den persönlichen Gebrauch für Haus-, Seminar-, Bachelor und Master-Arbeiten an der [FOM Hochschule für Oekonomie & Management](https://www.fom.de/).
 
-Wie das **Ergebnis** aussieht, könnt ihr euch in der Datei [*thesis_main.pdf*](./thesis_main.pdf) ansehen.
+Wie das **Ergebnis** aussieht, könnt ihr euch in der Datei [*thesis_main.pdf*](https://github.com/andygrunwald/FOM-LaTeX-Template/releases/latest/download/thesis_main.pdf) aus dem [neuesten Release](https://github.com/andygrunwald/FOM-LaTeX-Template/releases/latest) ansehen.
 
 Diese Vorlage hat weder einen Anspruch auf Richtigkeit, noch auf Vollständigkeit.
 Verbesserungen sind jederzeit willkommen (siehe [Ich möchte mithelfen, diese Vorlage zu verbessern](#ich-möchte-mithelfen-diese-vorlage-zu-verbessern)).
@@ -105,7 +105,7 @@ Für die Batch-Datei ist das Kompilieren auf Englisch über folgenden Workaround
 
 Anmerkung: Der beschriebene Workaround funktioniert auch, wenn du Overleaf oder einen anderen TEX-Editor verwendest und die compile.bat nicht benötigst.
 
-Nach dem kompilieren findet sich das Ergebnis in der Datei [`thesis_main.pdf`](./thesis_main.pdf). Die [`thesis_englisch.pdf`](./thesis_englisch.pdf) ist nur dazu da auf Github die Möglichkeit aufzuzeigen.
+Nach dem Kompilieren findet sich das Ergebnis in der Datei `thesis_main.pdf`, bei `./compile.sh en` in der Datei `thesis_englisch.pdf`. Ein [Beispiel für die englische Version](https://github.com/andygrunwald/FOM-LaTeX-Template/releases/latest/download/thesis_englisch.pdf) liegt im neuesten Release.
 
 ## TextCommands
 

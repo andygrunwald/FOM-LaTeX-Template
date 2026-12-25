@@ -22,6 +22,8 @@
 *.sym
 *.synctex.gz
 *.toc
+thesis_main.pdf
+thesis_englisch.pdf
 
 # IDEs
 .texpadtmp/
