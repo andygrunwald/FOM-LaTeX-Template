@@ -12,17 +12,18 @@ cleanup() {
     rm -f ./*.bbl ./*.blg ./*.aux ./*.bcf ./*.ilg ./*.lof ./*.log ./*.lol ./*.lot ./*.nlo ./*.nls* ./*.out ./*.toc ./*.run.xml ./*.sub ./*.suc ./*.syc ./*.sym
 }
 
-# Remove existing PDF and temporary files at the beginning
-rm -f "$CURRENT_DIR/thesis_main.pdf"
+# Remove temporary files at the beginning
 cleanup
 
 echo "Compiling in Language: $1"
 if [ "$1" = "en" ] || [ "$2" = "en" ] ; then
   compile="$CMD_LATEX --shell-escape --jobname=\"thesis_englisch\" \"\def\FOMEN{}\input{$CURRENT_DIR/thesis_main.tex}\""
   biberarg="$CURRENT_DIR/thesis_englisch"
+  rm -f "$CURRENT_DIR/thesis_englisch.pdf"
 else
   compile="$CMD_LATEX --shell-escape \"$CURRENT_DIR/thesis_main.tex\""
   biberarg="$CURRENT_DIR/thesis_main"
+  rm -f "$CURRENT_DIR/thesis_main.pdf"
 fi
 
 eval "$compile"
