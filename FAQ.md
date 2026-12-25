@@ -21,7 +21,7 @@ Deine Frage ist nicht dabei? Stelle sie in den [Discussions](https://github.com/
 
 ## Wie öffne ich die Vorlage in TeXstudio?
 
-1. Lade die Vorlage als [ZIP-Archiv](https://github.com/andygrunwald/FOM-LaTeX-Template/archive/master.zip) herunter und entpacke sie. Git oder ein Fork ist dafür nicht nötig.
+1. Lade die Vorlage als [ZIP-Archiv](https://github.com/andygrunwald/FOM-LaTeX-Template/archive/main.zip) herunter und entpacke sie. Git oder ein Fork ist dafür nicht nötig.
 2. Öffne die Datei `thesis_main.tex` in TeXstudio.
 3. Wähle in den Einstellungen unter *Erzeugen* als Standardcompiler **LuaLaTeX** und als Standard-Bibliographieprogramm **Biber**.
 4. Kompiliere das Dokument. Damit alle Verzeichnisse stimmen, ist diese Reihenfolge nötig: LuaLaTeX, Biber, LuaLaTeX, LuaLaTeX.
