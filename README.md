@@ -53,7 +53,7 @@ Um dies zu tun, gibt es mehrere Möglichkeiten, die wir nachfolgend kurz vorstel
 **Generell gilt**:
 Dieses Dokument beschreibt eine ganze Menge Details, die dir beim Erstellen und bearbeiten des Dokuments hilfreich sein könnten.
 Leider wird es unmöglich sein, jede Frage abzudecken.
-Solltest du uns kontaktieren wollen, um eine Frage zu stellen, ein Problem mit zuteilen oder um einfach nur mal Danke sagen zu wollen, eröffne doch ein [neues Issue](https://github.com/andygrunwald/FOM-LaTeX-Template/issues/new) in diesem Projekt.
+Antworten auf häufige Fragen findest du in der [FAQ](./FAQ.md), alles Weitere unter [Ich habe eine Frage oder ein Problem](#ich-habe-eine-frage-oder-ein-problem).
 
 ### Klassischer Download
 
@@ -451,7 +451,10 @@ Um bestimmte Bereiche von der Wortanzahl auszuschießen, können `%TC:ignore` un
 ## Ich habe eine Frage oder ein Problem
 
 Ab und zu kommt es vor, dass es nicht klappt wie beschrieben oder man eine Frage hat.
-Ich würde euch bitten mir nicht persönlich eine E-Mail zu schreiben, sondern lieber ein [neues Issue](https://github.com/andygrunwald/FOM-LaTeX-Template/issues/new) in diesem Projekt eröffnet.
+Schau zuerst in die [häufigen Fragen](./FAQ.md).
+Wenn die Antwort dort fehlt, stelle deine Frage in den [Discussions](https://github.com/andygrunwald/FOM-LaTeX-Template/discussions/categories/q-a).
+Einen Fehler in der Vorlage meldest du als [neues Issue](https://github.com/andygrunwald/FOM-LaTeX-Template/issues/new).
+Ich würde euch bitten mir nicht persönlich eine E-Mail zu schreiben.
 Dies hat folgende Vorteile:
 
 * andere Personen können zur Lösung beitragen (weil sie diese ggf. auch hatten)
