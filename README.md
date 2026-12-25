@@ -24,6 +24,7 @@ Verbesserungen sind jederzeit willkommen (siehe [Ich möchte mithelfen, diese Vo
     2. [IEEE-Style im Text](#ieee-style-im-text)
 1. [Inhaltsverzeichnis Latex](#inhaltsverzeichnis-latex)
 1. [Literaturverzeichnis](#literaturverzeichnis)
+1. [KI-Verzeichnis](#ki-verzeichnis)
 1. [Sperrvermerk](#sperrvermerk)
 1. [Quellcode einbinden](#quellcode-einbinden)
 1. [Schriftarten](#schriftarten)
@@ -259,6 +260,26 @@ Und die folgenden Zeilen einkommentieren und ggf. anpassen.
 \printbibliography[type=online,heading=subbibliography,title={Webseiten}]
 ```
 
+## KI-Verzeichnis
+
+Quellen, die mit einem KI-Tool entstanden sind, erscheinen in einem eigenen KI-Verzeichnis hinter den Internetquellen.
+Lege dafür in der Datei [`literatur/literatur.bib`](./literatur/literatur.bib) einen Eintrag vom Typ `@software` mit dem Keyword `KI-Zitat` an:
+
+```bibtex
+@software{openai2024,
+  author   = {OpenAI},
+  title    = {ChatGPT},
+  date     = {2024-12-11},
+  version  = {ChatGPT o1},
+  url      = {https://chatgpt.com/share/...},
+  keywords = {KI-Zitat},
+  note     = {Beispielhaftes KI-Zitat}
+}
+```
+
+Im Text wird der Eintrag mit `(\cite{openai2024})` zitiert, beim Zitationsstil `ieee` ohne Klammern.
+Ohne Einträge mit diesem Keyword wird kein KI-Verzeichnis ausgegeben.
+
 ## Sperrvermerk
 
 Sollte ein Sperrvermerk für die Arbeit notwendig sein, so kann dieser durch Einkommentieren der folgenden Zeile aktiviert werden:
@@ -369,20 +390,6 @@ git update-index --chmod=+x compile.sh
 ```
 
 Bei dem nächsten Push auf GitHub funktioniert das Skript dann, da es jetzt auf die Datei zugreifen kann.
-
-### Fehlerbehandlung
-
-Falls unter Windows der folgende Fehler auftritt, checkt `git` die Dateien mit Windows Line Endings aus. Dies verursacht im Ubuntu Container einen Fehler.
-
-```
-  env: bash\r: No such file or directory
-```
-
-Mit dem folgenden Befehl kann man `git` dazu zwingen alle Dateien mit UNIX Zeilenendungen zu laden (siehe [stackoverflow](https://stackoverflow.com/questions/29045140/env-bash-r-no-such-file-or-directory)):
-
-```
-git config --global core.autocrlf true
-```
 
 #### Image selbst bauen
 
