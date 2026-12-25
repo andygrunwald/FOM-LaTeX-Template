@@ -69,7 +69,9 @@ Das Ganze hat primär zwei Vorteile:
 
 * Du hast automatisch ein Backup deiner Arbeit auf Github
 * Andere Personen / Studenten können sich deine Arbeit ansehen, diese verbessern, diese weiter verwenden (und ggf. Zeit sparen) oder daraus lernen (bedenke, all diese Vorteile hast du auch durch dieses Projekt)
-* Wenn du es nicht mehr öffentlich zur Verfügung stellen kannst, kannst du das Projekt als *privat* markieren oder löschen
+
+Ein Fork ist immer öffentlich und lässt sich [nicht auf *privat* umstellen](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/about-permissions-and-visibility-of-forks).
+Wenn deine Arbeit nicht öffentlich sein soll, lege stattdessen ein neues, privates Repository an und lade dort das [ZIP-Archiv](#klassischer-download) hoch.
 
 ## Vorlage personalisieren
 
@@ -77,6 +79,13 @@ Wenn du diese Vorlage nutzt, ist der erste Einstiegspunkt die Datei [`skripte/me
 In der Datei haben wir einige Variablen hinterlegt, die im Dokument (u. a. auf dem Deckblatt) genutzt werden.
 
 Ersetze die Muster-Werte durch deine persönlichen Angaben und diese werden automatisch im Dokument verwendet.
+
+> [!WARNING]
+> Lade deine eingescannte Unterschrift und persönliche Angaben wie die Matrikelnummer nicht in ein öffentliches Repository hoch. Andere könnten sie missbrauchen, zum Beispiel um deine Unterschrift zu fälschen.
+>
+> Das betrifft die Dateien `abbildungen/unterschrift.png` und `skripte/meta.tex` sowie die fertigen PDF-Dateien. Nutze dafür ein privates Repository oder füge die Unterschrift erst lokal vor der Abgabe ein. Auch gelöschte Dateien bleiben in der Git-Historie sichtbar.
+>
+> Die Unterschrift in dieser Vorlage ist nur ein Platzhalter.
 
 ## Dokumentensprache
 
