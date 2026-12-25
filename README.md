@@ -152,14 +152,14 @@ Aktivieren des Zitationssils für den alten FOM Leitfaden wie folgt:
 ### Chicago-Style in Fußnoten ()
 **Achtung, nicht für Arbeiten in der Wirtschaftspsychologie**
 
-Das Standard-Format kann mit `\footcite[Vgl. ][Seite 1]{Balzert.2008}` genutzt werden und gibt Folgendes aus:
+Das Standard-Format kann mit `\footcite[Vgl. ][Seite 1]{Balzert2.2008}` genutzt werden und gibt Folgendes aus:
 
 ```
-Vgl. Balzert et al. (2008), Seite 1.
+Vgl. Balzert, H., Bendisch, R. et al., Wissenschaftliches Arbeiten, 2008, Seite 1.
 ```
 
-Es besteht auch die Möglichkeit, den Vornamen des Autors mit auszugeben.
-Dazu kann der Custom-Befehl `\fullfootcite[Vgl. ][Seite 1]{Balzert.2008}` genutzt werden, der folgendes Resultat liefert:
+Beim Zitationsstil `fom_alt` besteht auch die Möglichkeit, den Vornamen des Autors mit auszugeben.
+Dazu kann der Custom-Befehl `\fullfootcite[Vgl. ][Seite 1]{Balzert2.2008}` genutzt werden, der folgendes Resultat liefert:
 
 ```
 Vgl. Balzert, Helmut et al. (2008), Seite 1.
@@ -167,9 +167,9 @@ Vgl. Balzert, Helmut et al. (2008), Seite 1.
 
 Wird die englische Version genutzt, muss "Vgl." durch "compare" und "S." durch "p." ersetzt werden.
 Beim verwenden von [Textcommands](#textcommands) müssen "Vgl." und "S." nicht manuell geändert werden. Dies wird automatisch erledigt.
-Beispiel für die Verwendung von Textcommands (der Output sieht wie oben aus):
+Beispiel für die Verwendung von Textcommands (der Output sieht wie oben aus, nur mit "S. 1" statt "Seite 1"):
 ```
-\footcite[\vglf][\pagef 1]{Balzert.2008}
+\footcite[\vglf][\pagef 1]{Balzert2.2008}
 ```
 
 ### IEEE-Style im Text
